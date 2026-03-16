@@ -89,7 +89,9 @@ function formatMonth($monthStr) {
         $name = $metaRow['emp_name'];
         $ac = $metaRow['emp_ac'];
         $loanStart = $metaRow['timing'];
+        $loanStartNew = $metaRow['timing_new'];
         $insTotal = $metaRow['ins_total'];
+        $insTotalNew = $metaRow['ins_total_new'];
         $purpose = $metaRow['purpose'];
     }
 
@@ -114,11 +116,17 @@ if ($empMeta->num_rows > 0) {
         </tr>
         <tr>
             <td><strong>Employee Code :</strong> <?= $code ?></td>
-            <td><strong>Date of Loan :</strong> <?= $loanStart ?></td>
+      <td>
+<strong>Date of Loan :</strong> 
+  <?= !empty($loanStartNew) ? $loanStartNew : $loanStart ?>
+</td>
         </tr>
         <tr>
             <td><strong>Purpose :</strong> <?= $purpose ?></td>
-            <td><strong>Monthly Payable Inst. No :</strong> <?= $insTotal ?></td>
+          <td>
+  <strong>Monthly Payable Inst. No :</strong>
+  <?= !empty($insTotalNew) ? $insTotalNew : $insTotal ?>
+</td>
         </tr>
     </table>
 
@@ -162,17 +170,29 @@ if ($empMeta->num_rows > 0) {
         ?>
             <tr>
                 <td><?= formatMonth($m) ?></td>
-              
+
+
 <td>
 <?php 
 if ($r) {
-    $currentMonth = $m;
-    $loanStartMonth = $loanStart;
-    $insTotalDynamic = $metaRow['ins_total'];
 
-    if (isset($metaRow['prev_year_ins_total']) && $metaRow['prev_year_ins_total'] > 0) {
-        if (strtotime($currentMonth) < strtotime($loanStartMonth)) {
-            $insTotalDynamic = $metaRow['prev_year_ins_total'];
+    // default
+    $insTotalDynamic = $insTotal;
+
+    // previous year loan
+    if (
+        !empty($metaRow['prev_year_ins_total']) &&
+        strtotime($m) < strtotime(date('Y-m', strtotime($loanStart)))
+    ) {
+        $insTotalDynamic = $metaRow['prev_year_ins_total'];
+    }
+
+    // ✅ FIXED: normalize loanStartNew to Y-m
+    if (!empty($loanStartNew)) {
+        $loanStartNewMonth = date('Y-m', strtotime($loanStartNew));
+
+        if ($m >= $loanStartNewMonth) {
+            $insTotalDynamic = $insTotalNew;
         }
     }
 
@@ -180,6 +200,10 @@ if ($r) {
 }
 ?>
 </td>
+
+
+
+  
                 <td><?= $r ? $r['principal'] : '' ?></td>
                 <td><?= isset($r['interest']) ? number_format(round($r['interest']), 2) : '' ?></td>
 <td>

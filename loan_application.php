@@ -152,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['emp_ac'])) {
             $showExtraFields = true;
         } else {
             $salary12 = $salary * 12;
-            $eligibleLimit = min(300000, $salary12);
+            $eligibleLimit = min(360000, $salary12);
             $formattedLoan = number_format($eligibleLimit, 2);
             $message = "<div class='alert alert-success'>Eligible for loan: Max ₹$formattedLoan</div>";
 
@@ -177,14 +177,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['emp_ac'])) {
                 if ($pending_loan == $principal) {
                     $message .= "<div class='alert alert-success mt-2'>Old loan closed, no active loan found</div>";
                     $showExtraFields = true;
-                } elseif ($pending_loan > $principal) {
-                    if ($ins_no <= 6) {
-                        $message .= "<div class='alert alert-danger mt-2'>Loan cannot be disbursed (less than 6 installments paid)</div>";
-                    } else {
+                } elseif ($pending_loan > $principal) {            
                         $difference = $pending_loan - $principal;
                         $message .= "<div class='alert alert-info mt-2'>Pending due of old loan: ₹" . number_format($difference, 2) . "</div>";
                         $showExtraFields = true;
-                    }
+                    
                 }
 
                 $stmt3->close();
@@ -259,9 +256,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['emp_ac'])) {
     </div>
 <?php endif; ?>
 
-
-
-
     <?php if ($showExtraFields): ?>
         <form method="POST" class="mt-4">
             <input type="hidden" name="emp_ac" value="<?= htmlspecialchars($emp_ac) ?>">
@@ -289,6 +283,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['emp_ac'])) {
             <button type="submit" class="btn btn-success">Submit Loan Request</button>
         </form>
     <?php endif; ?>
+
 </div>
 </body>
 </html>

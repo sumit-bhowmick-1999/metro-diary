@@ -80,18 +80,157 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<!-- HTML Form -->
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Loan Month Selection</title>
+<meta charset="UTF-8">
+<title>Loan Month Generator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#1e3c72,#2a5298,#6dd5ed);
+background-size:400% 400%;
+animation:bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove{
+0%{background-position:left}
+100%{background-position:right}
+}
+
+.container{
+width:420px;
+padding:40px;
+border-radius:18px;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(14px);
+box-shadow:0 20px 50px rgba(0,0,0,0.3);
+color:white;
+text-align:center;
+}
+
+.container h2{
+font-weight:600;
+margin-bottom:10px;
+font-size:28px;
+}
+
+.container p{
+font-size:14px;
+opacity:0.8;
+margin-bottom:25px;
+}
+
+input[type="month"]{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:none;
+outline:none;
+font-size:16px;
+margin-bottom:20px;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+font-size:16px;
+font-weight:500;
+cursor:pointer;
+background:linear-gradient(45deg,#ff9966,#ff5e62);
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+.backBtn{
+position:absolute;
+top:25px;
+left:25px;
+text-decoration:none;
+background:white;
+color:#333;
+padding:10px 18px;
+border-radius:8px;
+font-weight:500;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+.backBtn:hover{
+background:#f1f1f1;
+transform:translateY(-2px);
+}
+
+.icon{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.footer{
+margin-top:25px;
+font-size:12px;
+opacity:0.7;
+}
+
+@media(max-width:500px){
+
+.container{
+width:90%;
+padding:30px;
+}
+
+}
+
+</style>
 </head>
+
 <body>
-    <a href="index.php" class="btn btn-primary">Back</a> <br><br>
-    <h2>Select Month (YYYY-MM)</h2>
-    <form method="POST">
-        <input type="month" name="month" required>
-        <button type="submit">Generate Next Month's Data</button>
-    </form>
+
+<a href="index.php" class="backBtn">⬅ Back</a>
+
+<div class="container">
+
+<div class="icon">📅</div>
+
+<h2>Loan Ledger Generator</h2>
+<p>Select the month to generate next month's loan data automatically.</p>
+
+<form method="POST">
+
+<input type="month" name="month" required>
+
+<button type="submit">
+⚡ Generate Next Month Data
+</button>
+
+</form>
+
+<div class="footer">
+Loan Management System
+</div>
+
+</div>
+
 </body>
 </html>
